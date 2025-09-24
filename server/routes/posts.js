@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const auth = require('../middleware/authMiddleware');
-const Post = require('../models/Post');
+const Post = require('../models/post');
 
 // @route   POST /api/posts
 // @desc    Create a new post
