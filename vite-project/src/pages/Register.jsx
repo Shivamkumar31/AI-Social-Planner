@@ -13,7 +13,10 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/auth/register', formData);
+
+       const apiUrl = import.meta.env.VITE_REACT_APP_API_URL || 'http://localhost:5000';
+
+      await axios.post(`${apiUrl}/api/auth/register`, formData);
       alert('Registration successful! Please log in.');
       navigate('/login');
     } catch (err) {

@@ -16,8 +16,10 @@ const Chatbot = () => {
 
     try {
       const token = localStorage.getItem('token');
+      const apiUrl = import.meta.env.VITE_REACT_APP_API_URL || 'http://localhost:5000';
+      
       const response = await axios.post(
-        'http://localhost:5000/api/ai/generate',
+        `${apiUrl}/api/ai/generate`,
         { prompt: input },
         { headers: { 'x-auth-token': token } }
       );

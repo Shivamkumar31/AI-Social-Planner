@@ -30,7 +30,9 @@ const PostEditor = () => {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      await axios.post('http://localhost:5000/api/posts', postData, {
+
+            const apiUrl = import.meta.env.VITE_REACT_APP_API_URL || 'http://localhost:5000';
+      await axios.post(`${apiUrl}/api/posts`, postData, {
         headers: { 'x-auth-token': token },
       });
       alert('Post scheduled successfully!');

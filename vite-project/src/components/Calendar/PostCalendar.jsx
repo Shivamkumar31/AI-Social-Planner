@@ -12,7 +12,10 @@ const PostCalendar = () => {
     const fetchPosts = async () => {
       try {
         const token = localStorage.getItem('token');
-        const res = await axios.get('http://localhost:5000/api/posts', {
+
+       const apiUrl = import.meta.env.VITE_REACT_APP_API_URL || 'http://localhost:5000';
+
+        const res = await axios.get(`${apiUrl}/api/posts`, {
           headers: { 'x-auth-token': token },
         });
         const formattedEvents = res.data.map(post => ({
